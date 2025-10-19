@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <link rel="website icon" href="image/images (1).jpeg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Diwali </title>
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  background-color: black;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Canvas */
+canvas {
+   
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Twinkling background stars */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(#ffffff22 1px, transparent 1px),
+    radial-gradient(#ffffff11 1px, transparent 1px),
+    radial-gradient(#ffffff33 1px, transparent 1px);
+  background-size: 120px 120px, 80px 80px, 220px 220px;
+  animation: twinkle 10s linear infinite;
+}
+@keyframes twinkle {
+  0%, 100% {opacity: .9;}
+  50% {opacity: .5;}
+}
+
+/* Heading */
+h1 {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  text-align: center;
+  background: linear-gradient(90deg, #ffd700, #ff8800, #ff4080);
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 40px rgba(255,200,100,.5);
+  opacity: 0;
+  animation: textFade 2.5s ease-out forwards, sparkle 3s linear infinite;
+}
+@keyframes textFade {
+  0% {transform: translate(-50%, -50%) scale(0.8); opacity: 0;}
+  100% {transform: translate(-50%, -50%) scale(1); opacity: 1;}
+}
+@keyframes sparkle {
+  0%,100% {filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 12px #ffb300);}
+  50% {filter: drop-shadow(0 0 18px #ff4080) drop-shadow(0 0 25px #ffd700);}
+}
+
+/* Subtitle */
+p {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  color: #ddd;
+  opacity: 0;
+  animation: fadeIn 3s 2s forwards;
+}
+@keyframes fadeIn {
+  from {opacity:0; transform:translate(-50%,10px);}
+  to {opacity:1; transform:translate(-50%,0);}
+}
+
+/* Diyas */
+.diya {
+  position: absolute;
+  bottom: 10%;
+  width: clamp(40px, 5vw, 60px);
+  height: clamp(40px, 5vw, 60px);
+  transform: translateX(-50%);
+  animation: glow 2s ease-in-out infinite;
+}
+.diya::before {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0; right: 0; margin: auto;
+  width: 100%; height: 33%;
+  border-radius: 50%/60%;
+  background: linear-gradient(to top,#663300,#cc6600);
+}
+.flame {
+  position: absolute;
+  bottom: 25%;
+  left: 50%;
+  width: 20%;
+  height: 40%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center,#ff0,#f80 70%,transparent 80%);
+  border-radius: 50%;
+  animation: flicker 0.3s infinite;
+}
+@keyframes flicker {
+  0%,100% {transform: translateX(-50%) scaleY(1);}
+  50% {transform: translateX(-50%) scaleY(1.2);}
+}
+@keyframes glow {
+  0%,100% {filter: drop-shadow(0 0 10px #ff0);}
+  50% {filter: drop-shadow(0 0 25px #ffa500);}
+}
+
+/* Flower pot fountains */
+.fountain {
+  position: absolute;
+  bottom: 15%;
+  width: clamp(6px, 1vw, 10px);
+  height: clamp(6px, 1vw, 10px);
+  background: radial-gradient(circle at 50% 70%,#ff0,#f80 70%,#0000 80%);
+  border-radius: 50%;
+  animation: burst 1s ease-in-out infinite;
+}
+@keyframes burst {
+  0% {transform: scaleY(1); opacity: 1;}
+  50% {transform: scaleY(2); opacity: .8;}
+  100% {transform: scaleY(1); opacity: 1;}
+}
+
+/* Footer */
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  color: white;
+  padding: 0.5rem;
+  background: rgba(0,0,0,0.6);
+  text-align: center;
+  font-size: clamp(0.7rem, 2vw, 0.9rem);
+}
+footer a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+footer a:hover {color: #ccc;}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+
+<h1>Happy Diwali!</h1>
+<p>May your life sparkle with joy, light, and love ✨</p>
+
+<!-- Diyas -->
+<div class="diya" style="left:20%;"><div class="flame"></div></div>
+<div class="diya" style="left:40%;"><div class="flame"></div></div>
+<div class="diya" style="left:60%;"><div class="flame"></div></div>
+<div class="diya" style="left:80%;"><div class="flame"></div></div>
+
+<!-- Flower pot fountains -->
+<div class="fountain" style="left:15%; animation-delay:0.2s;"></div>
+<div class="fountain" style="left:35%; animation-delay:0.4s;"></div>
+<div class="fountain" style="left:55%; animation-delay:0.6s;"></div>
+<div class="fountain" style="left:75%; animation-delay:0.8s;"></div>
+
+<footer>
+    &copy; 2025 Privacy Policy. Site by <a href="https://680401b18617b6d20cfe38db--gregarious-tulumba-6ea4bb.netlify.app/">ABISHEK</a>
+</footer>
+
+<script>
+// Fireworks JS (same as your code)
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let w=canvas.width=innerWidth;
+let h=canvas.height=innerHeight;
+addEventListener("resize",()=>{w=canvas.width=innerWidth; h=canvas.height=innerHeight;});
+
+function rand(a,b){return Math.random()*(b-a)+a;}
+function hsvToRgb(h,s,v){
+  let i=Math.floor(h*6),f=h*6-i,p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s);
+  switch(i%6){case 0:return[v,t,p];case 1:return[q,v,p];case 2:return[p,v,t];
+    case 3:return[p,q,v];case 4:return[t,p,v];case 5:return[v,p,q];}
+}
+
+class Particle{
+  constructor(x,y,vx,vy,col,life,size){Object.assign(this,{x,y,vx,vy,col,life,age:0,size});}
+  update(dt){this.age+=dt;this.vy+=.02*dt;this.x+=this.vx*dt;this.y+=this.vy*dt;}
+  draw(){let a=Math.max(1-this.age/this.life,0);
+    ctx.fillStyle=`rgba(${this.col[0]*255},${this.col[1]*255},${this.col[2]*255},${a})`;
+    ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();}
+  get dead(){return this.age>this.life;}
+}
+
+class Firework{
+  constructor(){this.p=[];}
+  explode(x,y){
+    const [r,g,b]=hsvToRgb(rand(0,1),.9,1);
+    const count=rand(120,200);
+    for(let i=0;i<count;i++){
+      const a=rand(0,2*Math.PI),s=rand(1,4);
+      this.p.push(new Particle(x,y,Math.cos(a)*s,Math.sin(a)*s,[r,g,b],rand(1.5,2.5),rand(1,3)));
+    }
+    playSound();
+  }
+  update(dt){this.p.forEach(p=>p.update(dt)); this.p=this.p.filter(p=>!p.dead);}
+  draw(){this.p.forEach(p=>p.draw());}
+  get dead(){return !this.p.length;}
+}
+
+const fireworks=[]; let last=performance.now();
+function loop(now){
+  const dt=(now-last)/16.6667; last=now;
+  ctx.fillStyle="rgba(0,0,0,0.3)"; ctx.fillRect(0,0,w,h);
+  fireworks.forEach(f=>{f.update(dt);f.draw();});
+  for(let i=fireworks.length-1;i>=0;i--) if(fireworks[i].dead) fireworks.splice(i,1);
+  requestAnimationFrame(loop);
+}
+
+function addFirework(x,y){const f=new Firework(); f.explode(x,y); fireworks.push(f);}
+function playSound(){
+  const s=new Audio("https://cdn.pixabay.com/download/audio/2023/02/28/audio_54e4184e7a.mp3?filename=firework-pop-143401.mp3");
+  s.volume=0.4; s.play().catch(()=>{});
+}
+
+canvas.onclick=e=>addFirework(e.clientX,e.clientY);
+canvas.ontouchstart=e=>{const t=e.touches[0]; addFirework(t.clientX,t.clientY);};
+
+setInterval(()=>{
+  const bursts=Math.floor(rand(3,6));
+  for(let i=0;i<bursts;i++){
+    addFirework(rand(100,w-100),rand(100,h/2));
+  }
+},700);
+
+loop(last);
+</script>
+</body>
+</html>
